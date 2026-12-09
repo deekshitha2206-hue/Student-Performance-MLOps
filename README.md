@@ -1,11 +1,13 @@
 # Student Performance Prediction – End-to-End MLOps
 
 ## Project Overview
+
 This project predicts students' final scores using Machine Learning based on study hours, attendance, previous scores, sleep hours, and completed assignments.
 
-The project demonstrates an end-to-end MLOps workflow using MLflow, FastAPI, and Python.
+The project demonstrates an end-to-end MLOps workflow using Python, MLflow, FastAPI, and Docker.
 
 ## Technologies Used
+
 - Python
 - Pandas
 - NumPy
@@ -14,9 +16,12 @@ The project demonstrates an end-to-end MLOps workflow using MLflow, FastAPI, and
 - FastAPI
 - Uvicorn
 - Joblib
+- Pytest
+- Docker
 - Git and GitHub
 
 ## Project Structure
+
 ```text
 Student-Performance-MLOps/
 ├── data/
@@ -25,46 +30,56 @@ Student-Performance-MLOps/
 │   └── student_model.pkl
 ├── src/
 │   └── train.py
+├── tests/
+│   └── test_app.py
 ├── app.py
+├── Dockerfile
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
 ## Model Training
+
 - Algorithm: Linear Regression
 - Dataset: Student Performance Dataset
-- Model evaluation:
+- Model Evaluation:
   - MAE: 0.7968
   - MSE: 0.7878
   - R2 Score: 0.9876
 
 MLflow is used to track experiments, parameters, and evaluation metrics.
 
-## Run the Project
+## Run the Project Locally
 
 ### 1. Install dependencies
+
 ```bash
-pip install pandas numpy scikit-learn mlflow fastapi uvicorn joblib
+pip install -r requirements.txt
 ```
 
 ### 2. Train the model
+
 ```bash
 python src/train.py
 ```
 
 ### 3. Start the API
+
 ```bash
 python -m uvicorn app:app --reload
 ```
 
 ### 4. Open Swagger UI
-Visit: http://127.0.0.1:8000/docs
+
+http://127.0.0.1:8000/docs
 
 ## API Endpoint
 
 **POST /predict**
 
 Example request:
+
 ```json
 {
   "study_hours": 5,
@@ -76,6 +91,7 @@ Example request:
 ```
 
 Example response:
+
 ```json
 {
   "predicted_final_score": 65.88,
@@ -83,5 +99,36 @@ Example response:
 }
 ```
 
+## Docker Deployment
+
+### Build Docker Image
+
+```bash
+docker build -t student-performance-api .
+```
+
+### Run Docker Container
+
+```bash
+docker run -d --name student-performance-container -p 8000:8000 student-performance-api
+```
+
+### Verify Container
+
+```bash
+docker ps
+```
+
+API: http://localhost:8000/
+
+Swagger UI: http://localhost:8000/docs
+
+## Run Unit Tests
+
+```bash
+python -m pytest tests/test_app.py -v
+```
+
 ## Author
-Student Performance Prediction – AI Engineer Workshop Week 8 Project
+
+Developed as an end-to-end Machine Learning and MLOps portfolio project.
